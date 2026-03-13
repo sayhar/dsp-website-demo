@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dangerous Speech Project — Preventing Mass Violence Before It Starts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #1a4a5e;
+      --teal-dark:  #0f2e3b;
+      --teal-mid:   #2a6278;
+      --teal-light: #e8f2f6;
+      --gold:       #c9943a;
+      --gold-light: #f0d9a8;
+      --white:      #ffffff;
+      --gray-100:   #f7f9fa;
+      --gray-200:   #edf1f3;
+      --gray-600:   #5a6b74;
+      --gray-800:   #1e2d35;
+      --text:       #1e2d35;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26,74,94,0.97);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--white) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #b07e28 !important; color: var(--white) !important; }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 55%, var(--teal-mid) 100%);
+      display: flex; align-items: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center; position: relative; z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(201,148,58,0.2);
+      border: 1px solid rgba(201,148,58,0.4);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      padding: 0.875rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #b07e28; transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      padding: 0.875rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.7); color: var(--white); }
+
+    /* Hero stats card */
+    .hero-stats {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 2.5rem;
+      backdrop-filter: blur(6px);
+    }
+    .hero-stats-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .hero-stat-row {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 1.25rem 0;
+      display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .hero-stat-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat-desc {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ─── SECTION COMMONS ─────────────────────────────────── */
+    section { padding: 96px 5%; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      color: var(--teal);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      max-width: 680px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      max-width: 620px;
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    /* ─── PROBLEM ─────────────────────────────────────────── */
+    .problem { background: var(--gray-100); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3.5rem;
+    }
+    .problem-body {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      line-height: 1.8;
+    }
+    .problem-body p + p { margin-top: 1.25rem; }
+    .problem-body strong { color: var(--teal); font-weight: 600; }
+    .callout {
+      background: var(--teal);
+      border-radius: 12px;
+      padding: 2rem;
+      color: rgba(255,255,255,0.9);
+      font-size: 1rem;
+      line-height: 1.7;
+      position: relative;
+    }
+    .callout::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.4;
+      position: absolute;
+      top: -0.5rem; left: 1.5rem;
+      line-height: 1;
+    }
+    .callout blockquote {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--white);
+    }
+    .callout cite {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      font-style: normal;
+      color: var(--gold-light);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── HOW IT WORKS ────────────────────────────────────── */
+    .how-it-works { background: var(--white); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+    .step {
+      border: 1.5px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 2.25rem;
+      position: relative;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .step:hover {
+      border-color: var(--teal-mid);
+      box-shadow: 0 4px 24px rgba(26,74,94,0.08);
+    }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: var(--teal-light);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+    .step h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+    .step p {
+      font-size: 0.925rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+    .step-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--teal-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .step-icon svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 2; }
+
+    /* ─── IMPACT ──────────────────────────────────────────── */
+    .impact { background: var(--teal); }
+    .impact .section-title { color: var(--white); }
+    .impact .section-sub { color: rgba(255,255,255,0.7); }
+    .impact .section-eyebrow { color: var(--gold); }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .impact-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .impact-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .impact-label {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+    }
+    .impact-cases {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .impact-case {
+      background: rgba(255,255,255,0.05);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 1.5rem;
+    }
+    .impact-case h4 {
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .impact-case p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+
+    /* ─── ROI / WHY GIVE ──────────────────────────────────── */
+    .why-give { background: var(--gray-100); }
+    .give-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3.5rem;
+    }
+    .give-reasons { display: flex; flex-direction: column; gap: 1.5rem; }
+    .give-reason {
+      display: flex; gap: 1.25rem; align-items: flex-start;
+    }
+    .give-reason-icon {
+      flex-shrink: 0;
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+    .give-reason-icon svg { width: 20px; height: 20px; stroke: var(--white); fill: none; stroke-width: 2; }
+    .give-reason h4 { font-weight: 700; color: var(--teal); margin-bottom: 0.35rem; }
+    .give-reason p { font-size: 0.9rem; color: var(--gray-600); line-height: 1.65; }
+
+    .donate-card {
+      background: var(--white);
+      border-radius: 16px;
+      border: 1.5px solid var(--gray-200);
+      padding: 2.5rem;
+      box-shadow: 0 4px 32px rgba(26,74,94,0.07);
+    }
+    .donate-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--teal);
+      margin-bottom: 1.5rem;
+    }
+    .donate-tiers { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+    .tier {
+      background: var(--gray-100);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .tier-amount {
+      font-weight: 800;
+      color: var(--teal);
+      font-size: 1.05rem;
+      min-width: 90px;
+    }
+    .tier-desc { font-size: 0.875rem; color: var(--gray-600); }
+    .donate-btn {
+      display: block;
+      width: 100%;
+      background: var(--gold);
+      color: var(--white);
+      text-align: center;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .donate-btn:hover { background: #b07e28; transform: translateY(-1px); }
+    .donate-note {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    /* ─── RESEARCH HIGHLIGHT ──────────────────────────────── */
+    .research { background: var(--white); }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-top: 3.5rem;
+    }
+    .research-card {
+      border: 1.5px solid var(--gray-200);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .research-card:hover { border-color: var(--teal-mid); transform: translateY(-2px); }
+    .research-card-top {
+      background: var(--teal-light);
+      padding: 1.5rem;
+    }
+    .research-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal-mid);
+      margin-bottom: 0.5rem;
+    }
+    .research-card-top h4 {
+      font-weight: 700;
+      color: var(--teal);
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .research-card-body {
+      padding: 1.25rem 1.5rem;
+    }
+    .research-card-body p {
+      font-size: 0.875rem;
+      color: var(--gray-600);
+      line-height: 1.65;
+    }
+
+    /* ─── TEAM ────────────────────────────────────────────── */
+    .team { background: var(--gray-100); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
+      margin-top: 3.5rem;
+    }
+    .team-card {
+      text-align: center;
+    }
+    .team-photo {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: block;
+      border: 3px solid var(--white);
+      box-shadow: 0 4px 20px rgba(26,74,94,0.12);
+    }
+    .team-name {
+      font-weight: 700;
+      color: var(--teal);
+      font-size: 0.975rem;
+      margin-bottom: 0.2rem;
+    }
+    .team-title {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .team-bio {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+      line-height: 1.55;
+    }
+    .advisors-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal-mid);
+      margin-top: 3.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .advisor-list {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .advisor-chip {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: 100px;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      color: var(--teal);
+    }
+    .advisor-chip strong { font-weight: 700; }
+
+    /* ─── CTA BANNER ──────────────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      padding: 96px 5%;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .cta-banner p {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.1rem;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .cta-banner-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--gray-800);
+      color: rgba(255,255,255,0.55);
+      padding: 3rem 5%;
+      text-align: center;
+    }
+    footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .footer-links {
+      display: flex; justify-content: center; gap: 2rem;
+      flex-wrap: wrap; font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer-copy { font-size: 0.8rem; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { display: none; }
+      .problem-grid,
+      .give-grid,
+      .impact-cases { grid-template-columns: 1fr; }
+      .steps,
+      .research-grid { grid-template-columns: 1fr 1fr; }
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      nav .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 64px 5%; }
+      .steps,
+      .research-grid,
+      .impact-grid,
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ───────────────────────────────────────────────── -->
+<nav>
+  <a href="#" class="nav-logo"><span></span> Dangerous Speech Project</a>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#give" class="nav-cta">Support Our Work</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow">Conflict Prevention · Human Security · Proven Science</span>
+      <h1>Speech Ignites Violence.<br><em>Science Can Stop It.</em></h1>
+      <p class="hero-sub">
+        Before the machetes swing, before the mobs form, words do the work. The Dangerous Speech Project identifies and counters the rhetoric that turns ordinary people into perpetrators of mass violence — at the source.
+      </p>
+      <div class="hero-actions">
+        <a href="#give" class="btn-primary">Support Our Work</a>
+        <a href="#problem" class="btn-ghost">See the Evidence</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stats-label">Our Reach &amp; Impact</div>
+      <div class="hero-stat-row">
+        <div class="hero-stat-num">14+</div>
+        <div class="hero-stat-desc">Countries where the framework has been deployed</div>
+      </div>
+      <div class="hero-stat-row">
+        <div class="hero-stat-num">15 yrs</div>
+        <div class="hero-stat-desc">Building the science of countering incitement</div>
+      </div>
+      <div class="hero-stat-row">
+        <div class="hero-stat-num">2013</div>
+        <div class="hero-stat-desc">Kenya election — monitored, countered, and peaceful</div>
+      </div>
+      <div class="hero-stat-row">
+        <div class="hero-stat-num">Global</div>
+        <div class="hero-stat-desc">Partnerships with tech platforms, governments, civil society</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROBLEM ───────────────────────────────────────────── -->
+<section class="problem" id="problem">
+  <div class="section-inner">
+    <div class="section-eyebrow">The Problem</div>
+    <h2 class="section-title">Mass Violence Doesn't Begin with Weapons. It Begins with Words.</h2>
+    <div class="problem-grid">
+      <div class="problem-body">
+        <p>
+          The Holocaust, the Rwandan genocide, the ethnic cleansing in Myanmar — every episode of mass atrocity in modern history was preceded by a campaign of dangerous speech. Specific language patterns prime populations to accept, facilitate, or commit violence against targeted groups.
+        </p>
+        <p>
+          <strong>Dangerous speech is not simply offensive language.</strong> It is a narrowly defined category of rhetoric — identifiable by five evidence-based factors — that convinces an audience a particular group poses an existential threat. When this message spreads without counter, it normalizes atrocity.
+        </p>
+        <p>
+          The threat is growing. Digital platforms amplify incitement faster than any government or platform can respond reactively. Pre-election hate surges. Anti-minority dehumanization scales. Authoritarian regimes weaponize language with precision. Without upstream intervention, downstream violence is predictable — and preventable.
+        </p>
+        <p>
+          <strong>This is a public health problem.</strong> Like infectious disease, dangerous speech spreads, mutates, and kills — and like infectious disease, it can be interrupted before it becomes an epidemic.
+        </p>
+      </div>
+      <div>
+        <div class="callout">
+          <blockquote>
+            "Dangerous speech works — it has helped cause several of the worst mass atrocities in living memory. But it can be countered. That is why we study it."
+          </blockquote>
+          <cite>— Susan Benesch, Founder &amp; Executive Director</cite>
+        </div>
+        <div style="margin-top: 1.5rem; background: var(--white); border-radius: 12px; padding: 1.75rem; border: 1.5px solid var(--gray-200);">
+          <div style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem;">The 5-Factor Framework</div>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+              <div style="background: var(--teal); color: white; border-radius: 6px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;">1</div>
+              <div style="font-size: 0.875rem; color: var(--gray-600);"><strong style="color: var(--teal);">Speaker</strong> — power, influence, authority</div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+              <div style="background: var(--teal); color: white; border-radius: 6px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;">2</div>
+              <div style="font-size: 0.875rem; color: var(--gray-600);"><strong style="color: var(--teal);">Audience</strong> — susceptibility, grievances, fears</div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+              <div style="background: var(--teal); color: white; border-radius: 6px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;">3</div>
+              <div style="font-size: 0.875rem; color: var(--gray-600);"><strong style="color: var(--teal);">Message</strong> — content, form, resonance</div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+              <div style="background: var(--teal); color: white; border-radius: 6px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;">4</div>
+              <div style="font-size: 0.875rem; color: var(--gray-600);"><strong style="color: var(--teal);">Channel</strong> — reach, platform, amplification</div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+              <div style="background: var(--teal); color: white; border-radius: 6px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;">5</div>
+              <div style="font-size: 0.875rem; color: var(--gray-600);"><strong style="color: var(--teal);">Context</strong> — historical, political, social</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ───────────────────────────────────────── -->
+<section class="how-it-works" id="approach">
+  <div class="section-inner">
+    <div class="section-eyebrow">The Approach</div>
+    <h2 class="section-title">Upstream Intervention. Downstream Peace.</h2>
+    <p class="section-sub">We apply rigorous social science to the hardest problem in conflict prevention: stopping violence before it starts, without restricting legitimate speech.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h3>Identify</h3>
+        <p>Using our evidence-based 5-factor framework, we detect and classify dangerous speech in digital and physical environments — before it escalates. We monitor high-risk election periods and conflict zones.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3>Analyze</h3>
+        <p>We produce original research on how incitement rhetoric operates, spreads, and can be interrupted — across cultures, languages, and platforms. Our work is cited by governments, platforms, and courts.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Counter</h3>
+        <p>We develop and test counterspeech strategies — responses that delegitimize dangerous rhetoric without censorship. Our Panzagar project in Myanmar and Umati monitoring in Kenya proved these methods work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── IMPACT ─────────────────────────────────────────────── -->
+<section class="impact" id="impact">
+  <div class="section-inner">
+    <div class="section-eyebrow">Demonstrated Impact</div>
+    <h2 class="section-title">A Track Record Where It Counts</h2>
+    <p class="section-sub">We don't measure success in likes or citations. We measure it in elections that stayed peaceful and communities that didn't burn.</p>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-num">14+</div>
+        <div class="impact-label">Countries where our framework has shaped interventions</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">15+</div>
+        <div class="impact-label">Years building the science of countering incitement</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">50+</div>
+        <div class="impact-label">Research publications, guides, and practitioner tools</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-num">100%</div>
+        <div class="impact-label">Free speech methodology — no censorship, ever</div>
+      </div>
+    </div>
+    <div class="impact-cases">
+      <div class="impact-case">
+        <h4>Kenya 2013 — Umati Project</h4>
+        <p>We monitored dangerous speech before and during Kenya's 2013 election. Kenyans produced abundant counterspeech on Twitter that, in documented cases, convinced producers of hateful content to stop — or even apologize. The election produced dramatically less violence than 2007's catastrophic post-election conflict.</p>
+      </div>
+      <div class="impact-case">
+        <h4>Myanmar — Panzagar ("Flower Speech")</h4>
+        <p>In response to escalating anti-Muslim dangerous speech, we helped launch Panzagar: a civil-society counterspeech campaign using a viral animé character. It established a widely shared social norm — a public commitment to reject violent rhetoric — at a time when platform intervention was absent.</p>
+      </div>
+      <div class="impact-case">
+        <h4>Tech Platform Policy</h4>
+        <p>Our research has directly informed content moderation policies at major social media platforms. We partner with companies to help them distinguish dangerous speech from legitimate expression — a distinction that protects both safety and free speech.</p>
+      </div>
+      <div class="impact-case">
+        <h4>Global Practitioner Training</h4>
+        <p>We train journalists, election monitors, human rights defenders, and government officials across Africa, Asia, Europe, and the Americas to recognize and respond to dangerous speech before it triggers violence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESEARCH ───────────────────────────────────────────── -->
+<section class="research" id="research">
+  <div class="section-inner">
+    <div class="section-eyebrow">Research</div>
+    <h2 class="section-title">Rigorous Science. Practical Tools.</h2>
+    <p class="section-sub">We bridge academic research and real-world harm prevention — producing knowledge that practitioners can actually use.</p>
+    <div class="research-grid">
+      <div class="research-card">
+        <div class="research-card-top">
+          <div class="research-tag">Framework</div>
+          <h4>Dangerous Speech: A Practical Guide</h4>
+        </div>
+        <div class="research-card-body">
+          <p>The foundational text defining dangerous speech and its 5-factor framework. Used by governments, courts, platforms, and civil society organizations worldwide to identify and respond to incitement.</p>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-top">
+          <div class="research-tag">Technology</div>
+          <h4>AI Governance &amp; Platform Accountability</h4>
+        </div>
+        <div class="research-card-body">
+          <p>Research at the frontier of AI and content moderation — helping platforms build systems that can distinguish dangerous speech from legitimate expression at scale, without over-censorship.</p>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-top">
+          <div class="research-tag">Counterspeech</div>
+          <h4>Countering Dangerous Speech: New Ideas for Violence Prevention</h4>
+        </div>
+        <div class="research-card-body">
+          <p>Published with the US Holocaust Memorial Museum. Establishes the evidence base for counterspeech as a violence prevention tool — drawing on genocide studies, social psychology, and real-world experiments.</p>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-top">
+          <div class="research-tag">Elections</div>
+          <h4>Election Violence Prevention</h4>
+        </div>
+        <div class="research-card-body">
+          <p>Monitoring and analysis before high-risk elections across Kenya, Uganda, Nigeria, India, Bangladesh, and the Philippines. Identifying dangerous speech surges in time for effective intervention.</p>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-top">
+          <div class="research-tag">Extremism</div>
+          <h4>Dehumanization &amp; Radicalization</h4>
+        </div>
+        <div class="research-card-body">
+          <p>Understanding how dehumanizing rhetoric primes audiences for violence — and how social identity, fear, and grievance interact with specific message patterns to accelerate radicalization.</p>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-top">
+          <div class="research-tag">Policy</div>
+          <h4>Legislative &amp; Regulatory Impact</h4>
+        </div>
+        <div class="research-card-body">
+          <p>Our frameworks have informed legislation and regulatory proposals in multiple countries, offering policymakers a legally defensible, rights-respecting alternative to blunt speech bans.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY GIVE ───────────────────────────────────────────── -->
+<section class="why-give" id="give">
+  <div class="section-inner">
+    <div class="section-eyebrow">Why Support Us</div>
+    <h2 class="section-title">The Highest-Leverage Bet in Conflict Prevention</h2>
+    <div class="give-grid">
+      <div class="give-reasons">
+        <div class="give-reason">
+          <div class="give-reason-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <h4>Upstream, Not Reactive</h4>
+            <p>The cost of preventing violence is a fraction of the cost of responding to it. We work at the point of maximum leverage — before incitement turns into atrocity.</p>
+          </div>
+        </div>
+        <div class="give-reason">
+          <div class="give-reason-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <h4>Evidence-Based, Not Ideological</h4>
+            <p>We are scrupulously non-partisan. Our methods work across political contexts because they're grounded in social science, not advocacy. We protect free speech while reducing violence.</p>
+          </div>
+        </div>
+        <div class="give-reason">
+          <div class="give-reason-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h4>Platform-Agnostic &amp; Globally Relevant</h4>
+            <p>We operate in 14+ countries across Africa, Asia, Europe, and the Americas. Our research addresses risks on every major platform — and advises those platforms directly.</p>
+          </div>
+        </div>
+        <div class="give-reason">
+          <div class="give-reason-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div>
+            <h4>Corporate &amp; Institutional Relevance</h4>
+            <p>For tech platforms, violent content and incitement are existential regulatory and reputational risks. Our research helps them build defensible, rights-respecting policies before legislation forces their hand.</p>
+          </div>
+        </div>
+        <div class="give-reason">
+          <div class="give-reason-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <h4>Small Team, Outsized Leverage</h4>
+            <p>We are a lean, high-impact organization. Every dollar goes toward research, practitioner training, and real-world interventions — not overhead. Your gift has measurable reach.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="donate-card">
+        <h3>Make a Gift That Prevents Violence</h3>
+        <div class="donate-tiers">
+          <div class="tier">
+            <div class="tier-amount">$5,000</div>
+            <div class="tier-desc">Funds field research in one at-risk election country</div>
+          </div>
+          <div class="tier">
+            <div class="tier-amount">$25,000</div>
+            <div class="tier-desc">Supports a full counterspeech training program for 50+ practitioners</div>
+          </div>
+          <div class="tier">
+            <div class="tier-amount">$100,000</div>
+            <div class="tier-desc">Funds one year of platform partnership research and policy guidance</div>
+          </div>
+          <div class="tier">
+            <div class="tier-amount">Custom</div>
+            <div class="tier-desc">Major gifts, institutional partnerships, and multi-year commitments welcome</div>
+          </div>
+        </div>
+        <a href="https://dangerousspeech.org/donate/" class="donate-btn">Donate Now</a>
+        <p class="donate-note">The Dangerous Speech Project is a U.S. 501(c)(3) nonprofit. All donations are tax-deductible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TEAM ───────────────────────────────────────────────── -->
+<section class="team" id="team">
+  <div class="section-inner">
+    <div class="section-eyebrow">Team</div>
+    <h2 class="section-title">Led by World-Recognized Experts</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <img class="team-photo" src="https://ui-avatars.com/api/?name=Susan+Benesch&size=200&background=1a4a5e&color=fff&bold=true" alt="Susan Benesch" />
+        <div class="team-name">Susan Benesch</div>
+        <div class="team-title">Founder &amp; Executive Director</div>
+        <div class="team-bio">Human rights lawyer, journalist, and faculty at Harvard's Berkman Klein Center. The foremost authority on dangerous speech as a driver of mass violence.</div>
+      </div>
+      <div class="team-card">
+        <img class="team-photo" src="https://ui-avatars.com/api/?name=Cathy+Buerger&size=200&background=1a4a5e&color=fff&bold=true" alt="Cathy Buerger" />
+        <div class="team-name">Cathy Buerger</div>
+        <div class="team-title">Director of Research</div>
+        <div class="team-bio">PhD in Anthropology, UConn. Managing Editor, Journal of Human Rights. Research focuses on global responses to dangerous speech and identity formation under threat.</div>
+      </div>
+      <div class="team-card">
+        <img class="team-photo" src="https://ui-avatars.com/api/?name=Tonei+Glavinic&size=200&background=1a4a5e&color=fff&bold=true" alt="Tonei Glavinic" />
+        <div class="team-name">Tonei Glavinic</div>
+        <div class="team-title">Director of Operations</div>
+        <div class="team-bio">With the Project since 2011. Leads administration, strategy, and communications. Background in social justice and civil rights advocacy.</div>
+      </div>
+      <div class="team-card">
+        <img class="team-photo" src="https://ui-avatars.com/api/?name=Emeline+O+Hara&size=200&background=1a4a5e&color=fff&bold=true" alt="Emeline O'Hara" />
+        <div class="team-name">Emeline O'Hara</div>
+        <div class="team-title">Communications Manager</div>
+        <div class="team-bio">Leads storytelling and outreach, bringing critical research on dangerous speech to journalists, practitioners, and the public.</div>
+      </div>
+    </div>
+
+    <div class="advisors-title">Advisory Board</div>
+    <div class="advisor-list">
+      <div class="advisor-chip"><strong>Nighat Dad</strong> (Chair) — Digital Rights Foundation, Pakistan</div>
+      <div class="advisor-chip"><strong>Murithi Mutiga</strong> — International Crisis Group</div>
+      <div class="advisor-chip"><strong>Julie Owono</strong> — Internet Sans Frontières</div>
+      <div class="advisor-chip"><strong>Courtney Radsch</strong> — Internet Moderation Specialist</div>
+      <div class="advisor-chip"><strong>Bruce Schneier</strong> — Security Technologist &amp; Author</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BANNER ─────────────────────────────────────────── -->
+<section class="cta-banner">
+  <h2>The Window to Prevent Violence<br>Is Always Shorter Than We Think</h2>
+  <p>Dangerous speech is accelerating — on every platform, in every election cycle, in every conflict zone. The science to counter it exists. What we need is the resources to deploy it.</p>
+  <div class="cta-banner-actions">
+    <a href="https://dangerousspeech.org/donate/" class="btn-primary">Make a Gift</a>
+    <a href="https://dangerousspeech.org" target="_blank" class="btn-ghost">Visit dangerousspeech.org</a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-logo">Dangerous Speech Project</div>
+  <div class="footer-links">
+    <a href="https://dangerousspeech.org">Website</a>
+    <a href="https://dangerousspeech.org/publications/">Research</a>
+    <a href="https://dangerousspeech.org/donate/">Donate</a>
+    <a href="https://dangerousspeech.org/contact/">Contact</a>
+  </div>
+  <p class="footer-copy">
+    © 2026 Dangerous Speech Project · 501(c)(3) Nonprofit · Washington, D.C.<br>
+    This donor page was produced for demonstration purposes.
+  </p>
+</footer>
+
+</body>
+</html>
